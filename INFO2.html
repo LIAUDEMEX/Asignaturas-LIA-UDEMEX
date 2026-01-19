@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Comunicación Docente-Padres de Familia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos de la infografía */
+        .infografia-comunicacion {
+            font-family: 'Quicksand', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px;
+            background-color: white;
+            color: #333;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(190, 154, 115, 0.15);
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Línea decorativa superior */
+        .infografia-comunicacion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #be9a73 0%, #d4b897 50%, #606060 100%);
+        }
+        
+        .infografia-comunicacion * {
+            box-sizing: border-box;
+        }
+        
+        .infografia-titulo {
+            text-align: center;
+            margin: 20px 0 30px;
+            font-weight: 800;
+            font-size: 2.8rem;
+            color: #be9a73;
+            line-height: 1.2;
+            padding-bottom: 20px;
+            border-bottom: 3px solid rgba(190, 154, 115, 0.2);
+        }
+        
+        .infografia-subtitulo {
+            text-align: center;
+            color: #606060;
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        /* Sistema de pestañas expandibles */
+        .pestanas-container {
+            margin-bottom: 40px;
+        }
+        
+        /* Pestaña individual */
+        .pestana {
+            background-color: #f8f8f8;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .pestana.activa {
+            border-color: #be9a73;
+            box-shadow: 0 8px 25px rgba(190, 154, 115, 0.1);
+        }
+        
+        /* Encabezado de pestaña */
+        .pestana-header {
+            padding: 20px 25px;
+            background-color: #f0f0f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+        
+        .pestana-header:hover {
+            background-color: #e8e8e8;
+        }
+        
+        .pestana.activa .pestana-header {
+            background-color: #be9a73;
+            color: white;
+        }
+        
+        .pestana-titulo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .pestana-numero {
+            background-color: #be9a73;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .pestana.activa .pestana-numero {
+            background-color: white;
+            color: #be9a73;
+        }
+        
+        .pestana-icono {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .pestana.activa .pestana-icono {
+            transform: rotate(180deg);
+        }
+        
+        /* Contenido de pestaña */
+        .pestana-contenido {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background-color: white;
+        }
+        
+        .pestana.activa .pestana-contenido {
+            padding: 30px;
+            max-height: 2000px;
+        }
+        
+        /* Sección de cita */
+        .cita-container {
+            background-color: #f8f8f8;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #606060;
+        }
+        
+        .cita-texto {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #333;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .cita-fuente {
+            color: #606060;
+            font-size: 0.9rem;
+            text-align: right;
+            font-style: italic;
+        }
+        
+        /* Sección de ejemplo */
+        .ejemplo-container {
+            background-color: rgba(190, 154, 115, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(190, 154, 115, 0.2);
+        }
+        
+        .ejemplo-titulo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #be9a73;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ejemplo-titulo i {
+            font-size: 1.1rem;
+        }
+        
+        .ejemplo-texto {
+            color: #333;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        
+        /* Responsividad */
+        @media (max-width: 1100px) {
+            .infografia-titulo {
+                font-size: 2.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .infografia-comunicacion {
+                padding: 20px;
+                border-radius: 15px;
+            }
+            
+            .infografia-titulo {
+                font-size: 2rem;
+                margin: 15px 0 25px;
+            }
+            
+            .infografia-subtitulo {
+                font-size: 1.1rem;
+                margin-bottom: 30px;
+            }
+            
+            .pestana-header {
+                padding: 18px 20px;
+            }
+            
+            .pestana.activa .pestana-contenido {
+                padding: 25px;
+            }
+            
+            .pestana-titulo {
+                font-size: 1.2rem;
+            }
+            
+            .pestana-numero {
+                width: 35px;
+                height: 35px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .infografia-titulo {
+                font-size: 1.7rem;
+            }
+            
+            .pestana-header {
+                padding: 15px;
+            }
+            
+            .pestana-titulo {
+                font-size: 1.1rem;
+                gap: 10px;
+            }
+            
+            .pestana-numero {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
+            }
+            
+            .pestana.activa .pestana-contenido {
+                padding: 20px;
+            }
+            
+            .cita-container, .ejemplo-container {
+                padding: 15px;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Infografía interactiva -->
+    <div class="infografia-comunicacion">
+        <h1 class="infografia-titulo">Comunicación de docente con padres de familia</h1>
+        
+        <!-- Sistema de pestañas expandibles -->
+        <div class="pestanas-container">
+            <!-- Pestaña 1: Fortalece la colaboración -->
+            <div class="pestana activa" data-pestana="1">
+                <div class="pestana-header">
+                    <div class="pestana-titulo">
+                        <span class="pestana-numero">1</span>
+                        <span>Fortalece la colaboración</span>
+                    </div>
+                    <i class="fas fa-chevron-down pestana-icono"></i>
+                </div>
+                <div class="pestana-contenido">
+                    <div class="cita-container">
+                        <p class="cita-texto">
+                            Escalante, G. (2020) explica que las relaciones de calidad entre docentes y padres de familia constituyen dos entornos que potencializan las habilidades sociales de los alumnos al estar inmersos y participativos en las actividades, canales de comunicación y preocupación de los entornos en los que están involucrados. Por ello fomenta el apoyo mutuo y el trabajo en equipo entre docentes, alumnos y padres, quienes se sienten más involucrados.
+                        </p>
+                    </div>
+                    
+                    <div class="ejemplo-container">
+                        <h3 class="ejemplo-titulo"><i class="fas fa-lightbulb"></i> Ejemplo</h3>
+                        <p class="ejemplo-texto">
+                            Cuando el docente informa a los padres sobre el progreso académico de sus hijos y comparte estrategias concretas para apoyar el aprendizaje en casa, se crea un trabajo conjunto que favorece el desarrollo del estudiante. Por ejemplo, para niveles de primaria, secundaria y medio superior se puede desarrollar una guía de estudio personalizada, los padres pueden acompañar mejor el proceso y reforzar lo aprendido en clase. En el caso de nivel superior esta comunicación se da en caso de que el estudiante incurra en mal comportamiento y falta de disciplina.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pestaña 2: Construye confianza -->
+            <div class="pestana" data-pestana="2">
+                <div class="pestana-header">
+                    <div class="pestana-titulo">
+                        <span class="pestana-numero">2</span>
+                        <span>Construye confianza</span>
+                    </div>
+                    <i class="fas fa-chevron-down pestana-icono"></i>
+                </div>
+                <div class="pestana-contenido">
+                    <div class="cita-container">
+                        <p class="cita-texto">
+                            Escalante (2020) refiere que el modelo de Joyce L. Epstein es importante, pues contempla la familia, la escuela y la comunidad como tres esferas superpuestas que influyen en los aprendizajes y que, según el grado en que se compartan inserciones y se solapen, tendrán un efecto positivo en el rendimiento académico de los alumnos y de la institución, ya que se centra únicamente en el esfuerzo de los adultos para que la dinámica favorezca a los alumnos, así pues la comunicación docente y padres de familia ayudan a establecer relaciones sólidas basadas en la transparencia y el respeto entre estos actores.
+                        </p>
+                    </div>
+                    
+                    <div class="ejemplo-container">
+                        <h3 class="ejemplo-titulo"><i class="fas fa-lightbulb"></i> Ejemplo</h3>
+                        <p class="ejemplo-texto">
+                            Un docente que mantiene una comunicación abierta, respetuosa y constante —por medio de reuniones, mensajes claros o retroalimentación positiva— permite que los padres se sientan escuchados y seguros de que sus hijos están siendo atendidos de manera integral. Esto genera una relación basada en la transparencia y el apoyo mutuo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactividad de las pestañas expandibles
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos de las pestañas
+            const pestanas = document.querySelectorAll('.pestana');
+            
+            // Función para expandir/contraer una pestaña
+            function togglePestana(pestana) {
+                const estaActiva = pestana.classList.contains('activa');
+                
+                // Si la pestaña ya está activa, contraerla
+                if (estaActiva) {
+                    pestana.classList.remove('activa');
+                } else {
+                    // Cerrar todas las pestañas
+                    pestanas.forEach(p => {
+                        p.classList.remove('activa');
+                    });
+                    
+                    // Abrir la pestaña clickeada
+                    pestana.classList.add('activa');
+                    
+                    // Desplazar suavemente a la pestaña
+                    pestana.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+            
+            // Event listeners para los encabezados de las pestañas
+            pestanas.forEach(pestana => {
+                const header = pestana.querySelector('.pestana-header');
+                header.addEventListener('click', function() {
+                    togglePestana(pestana);
+                });
+            });
+            
+            // Para mejor usabilidad, permitir cerrar con Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    pestanas.forEach(pestana => {
+                        pestana.classList.remove('activa');
+                    });
+                }
+            });
+            
+            // Configurar primera pestaña como activa por defecto
+            if (pestanas.length > 0) {
+                pestanas[0].classList.add('activa');
+            }
+        });
+        
+        // Hacer la infografía accesible desde fuera si es necesario
+        window.InfografiaComunicacion = {
+            abrirPestana: function(numero) {
+                const pestanas = document.querySelectorAll('.pestana');
+                
+                // Cerrar todas las pestañas
+                pestanas.forEach(p => {
+                    p.classList.remove('activa');
+                });
+                
+                // Abrir la pestaña seleccionada
+                const pestana = document.querySelector(`.pestana[data-pestana="${numero}"]`);
+                if (pestana) {
+                    pestana.classList.add('activa');
+                }
+            },
+            cerrarTodas: function() {
+                document.querySelectorAll('.pestana').forEach(pestana => {
+                    pestana.classList.remove('activa');
+                });
+            }
+        };
+    </script>
+</body>
+</html>
