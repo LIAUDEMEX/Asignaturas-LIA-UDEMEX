@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Infografía: Comunicación Docente-Padres de Familia</title>
+    <title>Infografía: Comunicación Docente-Alumno</title>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -58,6 +58,36 @@
             margin-left: auto;
             margin-right: auto;
             line-height: 1.6;
+        }
+        
+        /* Sección de introducción */
+        .introduccion-container {
+            background-color: #f8f8f8;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-left: 8px solid #be9a73;
+        }
+        
+        .introduccion-titulo {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #be9a73;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .introduccion-titulo i {
+            font-size: 1.8rem;
+        }
+        
+        .introduccion-texto {
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
         }
         
         /* Sistema de pestañas expandibles */
@@ -225,6 +255,10 @@
                 margin-bottom: 30px;
             }
             
+            .introduccion-container {
+                padding: 25px;
+            }
+            
             .pestana-header {
                 padding: 18px 20px;
             }
@@ -247,6 +281,10 @@
         @media (max-width: 480px) {
             .infografia-titulo {
                 font-size: 1.7rem;
+            }
+            
+            .introduccion-titulo {
+                font-size: 1.4rem;
             }
             
             .pestana-header {
@@ -283,55 +321,109 @@
 <body>
     <!-- Infografía interactiva -->
     <div class="infografia-comunicacion">
-        <h1 class="infografia-titulo">Comunicación de docente con padres de familia</h1>
+        <h1 class="infografia-titulo">Comunicación de docente con alumno</h1>
+        
+        <p class="infografia-subtitulo">
+            Una comunicación directa, empática y estructurada entre docente y estudiante facilita la comprensión de instrucciones, expectativas y criterios de evaluación. Algunos beneficios de la comunicación efectiva en este rubro son:
+        </p>
         
         <!-- Sistema de pestañas expandibles -->
         <div class="pestanas-container">
-            <!-- Pestaña 1: Fortalece la colaboración -->
+            <!-- Pestaña 1: Mejorar el rendimiento académico -->
             <div class="pestana activa" data-pestana="1">
                 <div class="pestana-header">
                     <div class="pestana-titulo">
                         <span class="pestana-numero">1</span>
-                        <span>Fortalece la colaboración</span>
+                        <span>Mejorar el rendimiento académico</span>
                     </div>
                     <i class="fas fa-chevron-down pestana-icono"></i>
                 </div>
                 <div class="pestana-contenido">
                     <div class="cita-container">
                         <p class="cita-texto">
-                            Escalante, G. (2020) explica que las relaciones de calidad entre docentes y padres de familia constituyen dos entornos que potencializan las habilidades sociales de los alumnos al estar inmersos y participativos en las actividades, canales de comunicación y preocupación de los entornos en los que están involucrados. Por ello fomenta el apoyo mutuo y el trabajo en equipo entre docentes, alumnos y padres, quienes se sienten más involucrados.
+                            Estudios realizados en América Latina, demuestran que el diálogo y la comunicación favorecen las reflexiones en el proceso de enseñanza-aprendizaje; así lo indican Briceño y Gamboa (2011), citados por Santos, García y de la Cruz (2022) quienes plantean que, para favorecer el diálogo y la comunicación en el aula, se necesita de actividades y problemas en las cuales centrar el diálogo para ir acrecentando las reflexiones.
                         </p>
                     </div>
                     
                     <div class="ejemplo-container">
                         <h3 class="ejemplo-titulo"><i class="fas fa-lightbulb"></i> Ejemplo</h3>
                         <p class="ejemplo-texto">
-                            Cuando el docente informa a los padres sobre el progreso académico de sus hijos y comparte estrategias concretas para apoyar el aprendizaje en casa, se crea un trabajo conjunto que favorece el desarrollo del estudiante. Por ejemplo, para niveles de primaria, secundaria y medio superior se puede desarrollar una guía de estudio personalizada, los padres pueden acompañar mejor el proceso y reforzar lo aprendido en clase. En el caso de nivel superior esta comunicación se da en caso de que el estudiante incurra en mal comportamiento y falta de disciplina.
+                            Cuando un docente explica los contenidos con claridad, usa ejemplos prácticos y verifica que el alumno comprenda las instrucciones, el estudiante puede realizar sus tareas con mayor precisión y mejorar sus resultados académicos.
                         </p>
                     </div>
                 </div>
             </div>
             
-            <!-- Pestaña 2: Construye confianza -->
+            <!-- Pestaña 2: Aumenta la participación y la confianza -->
             <div class="pestana" data-pestana="2">
                 <div class="pestana-header">
                     <div class="pestana-titulo">
                         <span class="pestana-numero">2</span>
-                        <span>Construye confianza</span>
+                        <span>Aumenta la participación y la confianza</span>
                     </div>
                     <i class="fas fa-chevron-down pestana-icono"></i>
                 </div>
                 <div class="pestana-contenido">
                     <div class="cita-container">
                         <p class="cita-texto">
-                            Escalante (2020) refiere que el modelo de Joyce L. Epstein es importante, pues contempla la familia, la escuela y la comunidad como tres esferas superpuestas que influyen en los aprendizajes y que, según el grado en que se compartan inserciones y se solapen, tendrán un efecto positivo en el rendimiento académico de los alumnos y de la institución, ya que se centra únicamente en el esfuerzo de los adultos para que la dinámica favorezca a los alumnos, así pues la comunicación docente y padres de familia ayudan a establecer relaciones sólidas basadas en la transparencia y el respeto entre estos actores.
+                            Santos, García y de la Cruz (2022) comentan que para que exista una verdadera comunicación en el aula de clase se debe fomentar las relaciones interpersonales de quienes participan en el proceso de enseñanza-aprendizaje, que permitan generar un ambiente de confianza y participación entre los actores educativos.
                         </p>
                     </div>
                     
                     <div class="ejemplo-container">
                         <h3 class="ejemplo-titulo"><i class="fas fa-lightbulb"></i> Ejemplo</h3>
                         <p class="ejemplo-texto">
-                            Un docente que mantiene una comunicación abierta, respetuosa y constante —por medio de reuniones, mensajes claros o retroalimentación positiva— permite que los padres se sientan escuchados y seguros de que sus hijos están siendo atendidos de manera integral. Esto genera una relación basada en la transparencia y el apoyo mutuo.
+                            Un docente que escucha activamente las opiniones de los alumnos y valida sus aportaciones genera un ambiente donde los estudiantes se sienten seguros para participar, hacer preguntas y expresar ideas sin temor a equivocarse.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pestaña 3: Desarrolla habilidades sociales y emocionales -->
+            <div class="pestana" data-pestana="3">
+                <div class="pestana-header">
+                    <div class="pestana-titulo">
+                        <span class="pestana-numero">3</span>
+                        <span>Desarrolla habilidades sociales y emocionales</span>
+                    </div>
+                    <i class="fas fa-chevron-down pestana-icono"></i>
+                </div>
+                <div class="pestana-contenido">
+                    <div class="cita-container">
+                        <p class="cita-texto">
+                            Lagos y Ceballos (2020) señalan que ampliando las formas de comunicación se logra un mayor rendimiento y fijación de contenidos y la construcción del conocimiento entre todos los agentes de la capacitación (otros alumnos o participantes y docentes), dando así espacio al aprendizaje social».
+                        </p>
+                    </div>
+                    
+                    <div class="ejemplo-container">
+                        <h3 class="ejemplo-titulo"><i class="fas fa-lightbulb"></i> Ejemplo</h3>
+                        <p class="ejemplo-texto">
+                            Al brindar retroalimentación respetuosa y enseñar a los alumnos a comunicarse de forma asertiva, el docente fomenta en ellos habilidades como la empatía, el trabajo colaborativo y el manejo de emociones.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pestaña 4: Facilita la resolución de conflictos -->
+            <div class="pestana" data-pestana="4">
+                <div class="pestana-header">
+                    <div class="pestana-titulo">
+                        <span class="pestana-numero">4</span>
+                        <span>Facilita la resolución de conflictos</span>
+                    </div>
+                    <i class="fas fa-chevron-down pestana-icono"></i>
+                </div>
+                <div class="pestana-contenido">
+                    <div class="cita-container">
+                        <p class="cita-texto">
+                            Cuesta y Tamayo (2018, citados por Santos, García y de la Cruz 2022) plantean que «debido a que la comunicación es un progreso intrínseco, no sólo es necesario hablar o transmitir un pensamiento, sino que intervienen otros componentes como son la escucha y la asertividad. Lo que permite a los estudiantes expresar sus inquietudes y escuchar a los demás, reduciendo tensiones y malentendidos.
+                        </p>
+                    </div>
+                    
+                    <div class="ejemplo-container">
+                        <h3 class="ejemplo-titulo"><i class="fas fa-lightbulb"></i> Ejemplo</h3>
+                        <p class="ejemplo-texto">
+                            Cuando el docente dialoga con los alumnos para comprender las causas de un desacuerdo y los guía a encontrar soluciones pacíficas, fomenta un clima de convivencia armónica y modelos de comunicación positiva dentro del aula.
                         </p>
                     </div>
                 </div>
