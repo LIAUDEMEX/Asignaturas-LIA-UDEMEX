@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Comunicación Docente-Docente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos de la infografía */
+        .infografia-comunicacion {
+            font-family: 'Quicksand', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px;
+            background-color: white;
+            color: #333;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(190, 154, 115, 0.15);
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Línea decorativa superior */
+        .infografia-comunicacion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #be9a73 0%, #d4b897 50%, #606060 100%);
+        }
+        
+        .infografia-comunicacion * {
+            box-sizing: border-box;
+        }
+        
+        .infografia-titulo {
+            text-align: center;
+            margin: 20px 0 30px;
+            font-weight: 800;
+            font-size: 2.8rem;
+            color: #be9a73;
+            line-height: 1.2;
+            padding-bottom: 20px;
+            border-bottom: 3px solid rgba(190, 154, 115, 0.2);
+        }
+        
+        .infografia-subtitulo {
+            text-align: center;
+            color: #606060;
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        /* Sección de introducción */
+        .introduccion-container {
+            background-color: #f8f8f8;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-left: 8px solid #be9a73;
+        }
+        
+        .introduccion-titulo {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #be9a73;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .introduccion-titulo i {
+            font-size: 1.8rem;
+        }
+        
+        .introduccion-texto {
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        /* Sistema de pestañas expandibles */
+        .pestanas-container {
+            margin-bottom: 40px;
+        }
+        
+        /* Pestaña individual */
+        .pestana {
+            background-color: #f8f8f8;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .pestana.activa {
+            border-color: #be9a73;
+            box-shadow: 0 8px 25px rgba(190, 154, 115, 0.1);
+        }
+        
+        /* Encabezado de pestaña */
+        .pestana-header {
+            padding: 20px 25px;
+            background-color: #f0f0f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+        
+        .pestana-header:hover {
+            background-color: #e8e8e8;
+        }
+        
+        .pestana.activa .pestana-header {
+            background-color: #be9a73;
+            color: white;
+        }
+        
+        .pestana-titulo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .pestana-numero {
+            background-color: #be9a73;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .pestana.activa .pestana-numero {
+            background-color: white;
+            color: #be9a73;
+        }
+        
+        .pestana-icono {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .pestana.activa .pestana-icono {
+            transform: rotate(180deg);
+        }
+        
+        /* Contenido de pestaña */
+        .pestana-contenido {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background-color: white;
+        }
+        
+        .pestana.activa .pestana-contenido {
+            padding: 30px;
+            max-height: 2000px;
+        }
+        
+        /* Sección de cita */
+        .cita-container {
+            background-color: #f8f8f8;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #606060;
+        }
+        
+        .cita-texto {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #333;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .cita-fuente {
+            color: #606060;
+            font-size: 0.9rem;
+            text-align: right;
+            font-style: italic;
+        }
+        
+        /* Sección de ejemplo */
+        .ejemplo-container {
+            background-color: rgba(190, 154, 115, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(190, 154, 115, 0.2);
+        }
+        
+        .ejemplo-titulo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #be9a73;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ejemplo-titulo i {
+            font-size: 1.1rem;
+        }
+        
+        .ejemplo-texto {
+            color: #333;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        
+        /* Responsividad */
+        @media (max-width: 1100px) {
+            .infografia-titulo {
+                font-size: 2.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .infografia-comunicacion {
+                padding: 20px;
+                border-radius: 15px;
+            }
+            
+            .infografia-titulo {
+                font-size: 2rem;
+                margin: 15px 0 25px;
+            }
+            
+            .infografia-subtitulo {
+                font-size: 1.1rem;
+                margin-bottom: 30px;
+            }
+            
+            .introduccion-container {
+                padding: 25px;
+            }
+            
+            .pestana-header {
+                padding: 18px 20px;
+            }
+            
+            .pestana.activa .pestana-contenido {
+                padding: 25px;
+            }
+            
+            .pestana-titulo {
+                font-size: 1.2rem;
+            }
+            
+            .pestana-numero {
+                width: 35px;
+                height: 35px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .infografia-titulo {
+                font-size: 1.7rem;
+            }
+            
+            .introduccion-titulo {
+                font-size: 1.4rem;
+            }
+            
+            .pestana-header {
+                padding: 15px;
+            }
+            
+            .pestana-titulo {
+                font-size: 1.1rem;
+                gap: 10px;
+            }
+            
+            .pestana-numero {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
+            }
+            
+            .pestana.activa .pestana-contenido {
+                padding: 20px;
+            }
+            
+            .cita-container, .ejemplo-container {
+                padding: 15px;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Infografía interactiva -->
+    <div class="infografia-comunicacion">
+        <h1 class="infografia-titulo">Comunicación de Docente con Docente</h1>
+        
+        <p class="infografia-subtitulo">
+            Beneficios de la comunicación efectiva entre profesores para mejorar la experiencia educativa
+        </p>
+        
+        <!-- Sección de introducción -->
+        <div class="introduccion-container">
+            <h2 class="introduccion-titulo"><i class="fas fa-comments"></i> Importancia de la Coordinación entre Docentes</h2>
+            <p class="introduccion-texto">
+                Considerando a los actores principales, los estudiantes, que son el centro del proceso de aprendizaje y al docente, como guía de dicho proceso a través de la planificación, ejecución y evaluación, la coordinación clara entre los docentes favorece la continuidad pedagógica, evita la duplicidad de contenidos permite compartir estrategias, materiales y buenas prácticas. Esto genera experiencias de aprendizaje más coherentes y enriquecedoras para los estudiantes.
+            </p>
+        </div>
+        
+        <!-- Sistema de pestañas expandibles -->
+        <div class="pestanas-container">
+            <!-- Pestaña 1: Reduce malentendidos -->
+            <div class="pestana activa" data-pestana="1">
+                <div class="pestana-header">
+                    <div class="pestana-titulo">
+                        <span class="pestana-numero">1</span>
+                        <span>Reduce Malentendidos</span>
+                    </div>
+                    <i class="fas fa-chevron-down pestana-icono"></i>
+                </div>
+                <div class="pestana-contenido">
+                    <div class="cita-container">
+                        <p class="cita-texto">
+                            De acuerdo con Barreno, et. al. (2023) es fundamental promover las relaciones comunicativas en la sociedad para evitar conflictos que fomentan discusiones, enfrentamientos e incluso peleas entre los individuos.
+                        </p>
+                    </div>
+                    
+                    <div class="ejemplo-container">
+                        <h3 class="ejemplo-titulo"><i class="fas fa-lightbulb"></i> Ejemplo</h3>
+                        <p class="ejemplo-texto">
+                            Cuando dos docentes que imparten la misma asignatura comparten información sobre los criterios de evaluación de manera clara y directa, evitan confusiones en la calificación de proyectos o exámenes, garantizando coherencia en el proceso académico.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pestaña 2: Fortalece relaciones -->
+            <div class="pestana" data-pestana="2">
+                <div class="pestana-header">
+                    <div class="pestana-titulo">
+                        <span class="pestana-numero">2</span>
+                        <span>Fortalece Relaciones</span>
+                    </div>
+                    <i class="fas fa-chevron-down pestana-icono"></i>
+                </div>
+                <div class="pestana-contenido">
+                    <div class="cita-container">
+                        <p class="cita-texto">
+                            Garbanzo, (2015, citada por Barreno, E., et. al., 2023) indica la importancia de la comunicación entre colegas como una herramienta para compartir conocimientos, experiencias y apoyarse mutuamente en el desempeño de sus funciones, lo que promueve la confianza y el respeto mutuo en el ámbito personal y profesional.
+                        </p>
+                    </div>
+                    
+                    <div class="ejemplo-container">
+                        <h3 class="ejemplo-titulo"><i class="fas fa-lightbulb"></i> Ejemplo</h3>
+                        <p class="ejemplo-texto">
+                            Un docente que ofrece retroalimentación respetuosa y reconoce el trabajo de sus colegas crea un ambiente de confianza y apoyo mutuo, lo que fortalece la relación profesional y personal entre compañeros.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pestaña 3: Mejora el trabajo en equipo -->
+            <div class="pestana" data-pestana="3">
+                <div class="pestana-header">
+                    <div class="pestana-titulo">
+                        <span class="pestana-numero">3</span>
+                        <span>Mejora el Trabajo en Equipo</span>
+                    </div>
+                    <i class="fas fa-chevron-down pestana-icono"></i>
+                </div>
+                <div class="pestana-contenido">
+                    <div class="cita-container">
+                        <p class="cita-texto">
+                            Cava y Gonzalo (2007, citados por Bello, C. 2019) indican que el contacto recíproco y la comunicación son esenciales tanto para el individuo como para el grupo, de tal manera que, sin ellos, la persona perecería y el grupo dejaría de funcionar; ya que facilita la colaboración, la resolución de problemas y el logro de objetivos comunes.
+                        </p>
+                    </div>
+                    
+                    <div class="ejemplo-container">
+                        <h3 class="ejemplo-titulo"><i class="fas fa-lightbulb"></i> Ejemplo</h3>
+                        <p class="ejemplo-texto">
+                            Durante la planeación de actividades interdisciplinarias, la comunicación efectiva permite que los docentes coordinen tiempos, recursos y objetivos, logrando propuestas más integradas y significativas para los estudiantes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pestaña 4: Aumenta la productividad -->
+            <div class="pestana" data-pestana="4">
+                <div class="pestana-header">
+                    <div class="pestana-titulo">
+                        <span class="pestana-numero">4</span>
+                        <span>Aumenta la Productividad</span>
+                    </div>
+                    <i class="fas fa-chevron-down pestana-icono"></i>
+                </div>
+                <div class="pestana-contenido">
+                    <div class="cita-container">
+                        <p class="cita-texto">
+                            La comunicación es trascendente para el desempeño de las funciones primordiales de las instituciones educativas, ya que, al mantener y crear buenas relaciones comunicativas las instituciones educativas contribuyen al logro de los objetivos organizacionales al informar, conectar y motivar a sus representados, lo que a su vez contribuye a la calidad de los servicios prestados por la institución (Garbanzo-Vargas, 2015).
+                        </p>
+                    </div>
+                    
+                    <div class="ejemplo-container">
+                        <h3 class="ejemplo-titulo"><i class="fas fa-lightbulb"></i> Ejemplo</h3>
+                        <p class="ejemplo-texto">
+                            Cuando los docentes comparten información relevante a tiempo —como cambios en horarios, materiales o dinámicas de clase— pueden organizar mejor sus tareas, evitar retrabajos y optimizar el uso de su tiempo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pestaña 5: Mejora la salud socioemocional -->
+            <div class="pestana" data-pestana="5">
+                <div class="pestana-header">
+                    <div class="pestana-titulo">
+                        <span class="pestana-numero">5</span>
+                        <span>Mejora la Salud Socioemocional</span>
+                    </div>
+                    <i class="fas fa-chevron-down pestana-icono"></i>
+                </div>
+                <div class="pestana-contenido">
+                    <div class="cita-container">
+                        <p class="cita-texto">
+                            Maldonado (2009, citado por Bello, C. 2019), refiere: "la comunicación es un proceso que los seres humanos llevamos a cabo para transmitir nuevas ideas, pensamientos o conocimientos sin embargo no es fácil llevarla a cabo, y si esta se realiza de manera deficiente genera conflictos interpersonales". Por ello contribuye a un mejor bienestar general.
+                        </p>
+                    </div>
+                    
+                    <div class="ejemplo-container">
+                        <h3 class="ejemplo-titulo"><i class="fas fa-lightbulb"></i> Ejemplo</h3>
+                        <p class="ejemplo-texto">
+                            La comunicación abierta entre docentes permite expresar inquietudes, pedir apoyo y compartir experiencias, lo que reduce el estrés, promueve la empatía y contribuye a mantener un clima laboral emocionalmente saludable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactividad de las pestañas expandibles
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos de las pestañas
+            const pestanas = document.querySelectorAll('.pestana');
+            
+            // Función para expandir/contraer una pestaña
+            function togglePestana(pestana) {
+                const estaActiva = pestana.classList.contains('activa');
+                
+                // Si la pestaña ya está activa, contraerla
+                if (estaActiva) {
+                    pestana.classList.remove('activa');
+                } else {
+                    // Cerrar todas las pestañas
+                    pestanas.forEach(p => {
+                        p.classList.remove('activa');
+                    });
+                    
+                    // Abrir la pestaña clickeada
+                    pestana.classList.add('activa');
+                    
+                    // Desplazar suavemente a la pestaña
+                    pestana.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+            
+            // Event listeners para los encabezados de las pestañas
+            pestanas.forEach(pestana => {
+                const header = pestana.querySelector('.pestana-header');
+                header.addEventListener('click', function() {
+                    togglePestana(pestana);
+                });
+            });
+            
+            // Para mejor usabilidad, permitir cerrar con Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    pestanas.forEach(pestana => {
+                        pestana.classList.remove('activa');
+                    });
+                }
+            });
+            
+            // Configurar primera pestaña como activa por defecto
+            if (pestanas.length > 0) {
+                pestanas[0].classList.add('activa');
+            }
+        });
+    </script>
+</body>
+</html>
