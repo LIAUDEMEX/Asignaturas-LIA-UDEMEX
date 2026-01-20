@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionalidades del Back-End</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #001a33;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .banner-container {
+            width: 1280px;
+            height: 720px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+            background: linear-gradient(135deg, #02435f 0%, #008cc9 100%);
+        }
+        
+        .slides-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .slide-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 25px;
+            font-size: 36px;
+            color: #ffffff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slide-title {
+            font-size: 42px;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+        }
+        
+        .slide-content {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px 40px;
+            color: #f0f8ff;
+            font-size: 22px;
+            line-height: 1.6;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-left: 5px solid #009b8b;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+        
+        .italic-en {
+            font-style: italic;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .navigation {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+        
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background-color: #009b8b;
+            transform: scale(1.1);
+        }
+        
+        .indicators {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+        }
+        
+        .indicator {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator.active {
+            background-color: #009b8b;
+            transform: scale(1.2);
+        }
+        
+        .slide-counter {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        /* Estilos para la barra de desplazamiento */
+        .slide-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .slide-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .slide-content::-webkit-scrollbar-thumb {
+            background: #009b8b;
+            border-radius: 10px;
+        }
+        
+        /* Animaciones para la entrada de contenido */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide.active .slide-header,
+        .slide.active .slide-content {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .slide.active .slide-content {
+            animation-delay: 0.2s;
+        }
+        
+        /* Fondo para cada slide */
+        .slide-1 {
+            background-image: linear-gradient(rgba(2, 67, 95, 0.8), rgba(0, 155, 139, 0.8)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1280&q=80');
+        }
+        
+        .slide-2 {
+            background-image: linear-gradient(rgba(2, 67, 95, 0.8), rgba(0, 140, 201, 0.8)), url('https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1280&q=80');
+        }
+        
+        .slide-3 {
+            background-image: linear-gradient(rgba(0, 155, 139, 0.8), rgba(2, 67, 95, 0.8)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1280&q=80');
+        }
+        
+        .slide-4 {
+            background-image: linear-gradient(rgba(0, 140, 201, 0.8), rgba(0, 155, 139, 0.8)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1280&q=80');
+        }
+        
+        .slide-5 {
+            background-image: linear-gradient(rgba(2, 67, 95, 0.8), rgba(0, 140, 201, 0.8)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1280&q=80');
+        }
+    </style>
+</head>
+<body>
+    <div class="banner-container">
+        <div class="slides-container">
+            <!-- Slide 1 -->
+            <div class="slide slide-1 active">
+                <div class="slide-header">
+                    <div class="slide-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h1 class="slide-title">Funcionalidades del <span class="italic-en">Back-End</span></h1>
+                </div>
+                <div class="slide-content">
+                    Las funcionalidades principales del <span class="italic-en">Back-End</span> son:<br><br>
+                    La gestión del servidor y de la lógica; diseñar, desarrollar y mantener la lógica del servidor, incluyendo la creación de <span class="italic-en">APIs</span> (<span class="italic-en">Interfaces de Programación de Aplicaciones</span>) para la comunicación.<br><br>
+                    Implementar la lógica de negocio (reglas, procesos) que definen cómo funciona la aplicación.
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide slide-2">
+                <div class="slide-header">
+                    <div class="slide-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h1 class="slide-title">Gestión de Bases de Datos</h1>
+                </div>
+                <div class="slide-content">
+                    Manejar las bases de Datos (<span class="italic-en">BBDD</span>). Conectar y gestionar bases de datos (<span class="italic-en">SQL, NoSQL</span>) para almacenar, recuperar y manipular datos de forma segura y eficiente (<span class="italic-en">Operaciones CRUD: Crear, Leer, Actualizar, Borrar</span>).<br><br>
+                    Manejar las <span class="italic-en">APIs</span> (<span class="italic-en">Interfaces de Programación de Aplicaciones</span>). Construir o manejar las <span class="italic-en">APIs</span> para que el <span class="italic-en">Front End</span> (interfaz de usuario) pueda pedir y recibir datos del <span class="italic-en">Back-End</span>, permitiendo la comunicación entre ambos.
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide slide-3">
+                <div class="slide-header">
+                    <div class="slide-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h1 class="slide-title">Seguridad y Rendimiento</h1>
+                </div>
+                <div class="slide-content">
+                    Encargarse de la seguridad y el rendimiento. Asegurar la aplicación mediante la protección de datos, auditorías de seguridad y cifrado.<br><br>
+                    Optimizar el rendimiento para manejar múltiples solicitudes y garantizar la escalabilidad.<br><br>
+                    En el <span class="italic-en">Back-End</span> se realizan pruebas de diversos tipos y aquí también opera el <span class="italic-en">Dev Ops</span>, que es un conjunto de buenas prácticas y herramientas que fusionan el desarrollo de software (<span class="italic-en">Dev</span>) y las operaciones de TI (<span class="italic-en">Ops</span>) para automatizar e integrar los procesos entre ambos equipos.
+                </div>
+            </div>
+            
+            <!-- Slide 4 -->
+            <div class="slide slide-4">
+                <div class="slide-header">
+                    <div class="slide-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h1 class="slide-title">Pruebas y <span class="italic-en">DevOps</span></h1>
+                </div>
+                <div class="slide-content">
+                    Se realizan pruebas unitarias, integración y depuración para encontrar y solucionar errores. Para realizar estas acciones se implementan las prácticas de <span class="italic-en">DevOps</span>, que utilizan herramientas como <span class="italic-en">Docker, Kubernetes, Git</span> para automatizar despliegues.<br><br>
+                    Se realiza la integración de Servicios Externos como conectar con servicios de terceros (pasarelas de pago, redes sociales) a través de sus <span class="italic-en">APIs</span>.
+                </div>
+            </div>
+            
+            <!-- Slide 5 -->
+            <div class="slide slide-5">
+                <div class="slide-header">
+                    <div class="slide-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h1 class="slide-title">Resumen <span class="italic-en">Back-End</span></h1>
+                </div>
+                <div class="slide-content">
+                    <ul style="padding-left: 20px;">
+                        <li>Gestión del servidor y lógica de la aplicación</li>
+                        <li>Creación y manejo de <span class="italic-en">APIs</span></li>
+                        <li>Gestión de bases de datos (<span class="italic-en">SQL</span> y <span class="italic-en">NoSQL</span>)</li>
+                        <li>Implementación de lógica de negocio</li>
+                        <li>Seguridad, cifrado y protección de datos</li>
+                        <li>Optimización de rendimiento y escalabilidad</li>
+                        <li>Pruebas unitarias, integración y depuración</li>
+                        <li>Implementación de prácticas de <span class="italic-en">DevOps</span></li>
+                        <li>Integración de servicios externos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="indicators">
+            <div class="indicator active" data-slide="0"></div>
+            <div class="indicator" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
+            <div class="indicator" data-slide="3"></div>
+            <div class="indicator" data-slide="4"></div>
+        </div>
+        
+        <div class="navigation">
+            <div class="nav-btn prev-btn">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="nav-btn next-btn">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        
+        <div class="slide-counter">
+            <span class="current-slide">1</span> / <span class="total-slides">5</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            const currentSlideElement = document.querySelector('.current-slide');
+            const totalSlidesElement = document.querySelector('.total-slides');
+            
+            let currentSlideIndex = 0;
+            const totalSlides = slides.length;
+            
+            // Inicializar
+            totalSlidesElement.textContent = totalSlides;
+            
+            // Función para mostrar un slide específico
+            function showSlide(index) {
+                // Asegurarse de que el índice esté dentro de los límites
+                if (index < 0) {
+                    index = totalSlides - 1;
+                } else if (index >= totalSlides) {
+                    index = 0;
+                }
+                
+                // Ocultar todos los slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Desactivar todos los indicadores
+                indicators.forEach(indicator => {
+                    indicator.classList.remove('active');
+                });
+                
+                // Mostrar el slide actual
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                
+                // Actualizar el contador
+                currentSlideIndex = index;
+                currentSlideElement.textContent = index + 1;
+            }
+            
+            // Event listeners para los botones de navegación
+            prevBtn.addEventListener('click', function() {
+                showSlide(currentSlideIndex - 1);
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                showSlide(currentSlideIndex + 1);
+            });
+            
+            // Event listeners para los indicadores
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    const slideIndex = parseInt(this.getAttribute('data-slide'));
+                    showSlide(slideIndex);
+                });
+            });
+            
+            // Navegación con teclado
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') {
+                    showSlide(currentSlideIndex - 1);
+                } else if (e.key === 'ArrowRight') {
+                    showSlide(currentSlideIndex + 1);
+                }
+            });
+            
+            // Inicializar el primer slide
+            showSlide(0);
+        });
+    </script>
+</body>
+</html>
